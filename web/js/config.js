@@ -6,4 +6,4 @@
  * ending in /api. Example: https://your-backend.onrender.com/api
  */
 window.SUNRISE_API_BASE_URL =
-    "https://sunrise-dental-backend.onrender.com//api";
+    "https://sunrise-dental-backend.onrender.com/api";
