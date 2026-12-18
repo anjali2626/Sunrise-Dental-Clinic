@@ -1,247 +1,227 @@
+# Database
 
-# Sunrise Dental Clinic Patient Management System
+This folder contains the MySQL database files for the Sunrise Dental Clinic Patient Management System.
 
-A web-based Patient and Appointment Management System developed for Sunrise Dental Clinic.
 
-The system is designed to replace manual paper-based processes by providing a centralized platform for managing patients, appointments, billing, and clinic reports.
+## Database Name
 
-## Features
+sunrise_dental_clinic
 
-### User Authentication
 
-- User login authentication
-- Username and password validation
-- Role-based user information
-
-### Patient Management
-
-- Add new patients
-- View patient records
-- Search patients
-- Store patient information in MySQL
-
-### Appointment Management
-
-- Create appointments
-- View upcoming appointments
-- Search appointments
-- Assign patients, dentists, and treatments
-- Validate appointment information
-- Prevent duplicate appointment scheduling
-
-### Billing Management
-
-- Generate patient bills
-- Calculate consultation fees
-- Retrieve treatment costs
-- Automatically calculate total amounts
-- Display recent bills
-- Store billing information in MySQL
-- Prevent multiple bills for the same appointment
-
-### Reports
-
-- Daily appointment reports
-- Treatment and revenue reports
-- Generate reports using data stored in MySQL
-
-## Technologies Used
-
-### Frontend
-
-- HTML
-- CSS
-- JavaScript
-
-### Backend
-
-- Java
-- Java HttpServer
-- RESTful APIs
-
-### Database
-
-- MySQL
-- JDBC
-
-### Development Tools
-
-- Eclipse IDE
-- WAMP Server
-- phpMyAdmin
-- Git
-- GitHub
-
-## System Architecture
-
-The system follows a layered architecture.
+## Database Files
 
 ```text
-HTML / CSS / JavaScript
-        ↓
-RESTful API
-        ↓
-Controller Layer
-        ↓
-Service Layer
-        ↓
-Repository Layer
-        ↓
-MySQL Database
+schema.sql
 ```
-## Design Patterns
 
-The project applies several software design patterns and architectural approaches:
+The schema.sql file contains the SQL statements required to create the database and all required tables for the Sunrise Dental Clinic Patient Management System.
 
-- MVC Pattern
-- Repository Pattern
-- Service Layer Pattern
-- DTO Pattern
-- Singleton Pattern
-  
-## REST API Endpoints
 
-- Authentication
-```text
-POST /api/auth/login
-```
+## The database includes the following tables:
+
+
+- users
+- patients
+- dentists
+- treatments
+- appointments
+- bills
+- Database Structure
+- Users
+
+## The users table stores system user authentication information.
+
+Main fields include:
+
+- User ID
+- Username
+- Password hash
+- Full name
+- Role
+- Account creation date
 - Patients
-```text
-GET /api/patients
-POST /api/patients
-PUT /api/patients/{id}
-DELETE /api/patients/{id}
-```
+
+## The patients table stores patient information.
+
+Main fields include:
+
+- Patient ID
+- Patient name
+- Address
+- Contact number
+- Record creation date
 - Dentists
-```text
-GET /api/dentists
-```
+
+## The dentists table stores dentist information.
+
+Main fields include:
+
+- Dentist ID
+- Dentist name
+- Specialization
+- Contact number
+- Active status
 - Treatments
-```text
-GET /api/treatments
-```
+
+## The treatments table stores information about dental treatments.
+
+Main fields include:
+
+- Treatment ID
+- Treatment name
+- Treatment cost
+- Active status
 - Appointments
-```text
-GET /api/appointments
-GET /api/appointments/{appointmentNumber}
-POST /api/appointments
-PUT /api/appointments/{id}
-DELETE /api/appointments/{id}
-```
+
+## The appointments table stores patient appointment information.
+
+Main fields include:
+
+- Appointment ID
+- Appointment number
+- Patient ID
+- Dentist ID
+- Treatment ID
+- Appointment date
+- Appointment time
+- Appointment status
+- Record creation date
 - Bills
-```text
-GET /api/bills
-GET /api/bills/{id}
-POST /api/bills
-```
-- Reports
-```text
-GET /api/reports/daily-appointments?date=YYYY-MM-DD
-GET /api/reports/treatment-revenue?period=today
-```
 
-## Project Structure
+## The bills table stores billing information related to appointments.
 
-```text
-Sunrise-Dental-Clinic/
-│
-├── database/
-│   ├── schema.sql
-│   └── README.md
-│
-├── src/
-│   └── com/
-│       └── sunrisedental/
-│           ├── controller/
-│           ├── model/
-│           ├── repository/
-│           ├── service/
-│           ├── util/
-│           └── server/
-│
-├── web/
-│   ├── css/
-│   ├── js/
-│   └── pages/
-│
-├── lib/
-│
-├── .gitignore
-└── README.md
-```
+Main fields include:
+
+- Bill ID
+- Appointment ID
+- Consultation fee
+- Treatment cost
+- Total amount
+- Bill date
+- Database Relationships
+
+
+## The database uses foreign key relationships to maintain data consistency.
+
+Patients
+    │
+    └── Appointments ─── Bills
+           │
+           ├── Dentists
+           │
+           └── Treatments
+
+
+### The relationships are:
+
+- Each appointment belongs to one patient.
+- Each appointment is assigned to one dentist.
+- Each appointment is associated with one treatment.
+- Each bill belongs to one appointment.
+- Each appointment can have only one bill.
+- Database Constraints
+
+### The database includes several constraints to maintain data integrity.
+
+Unique Constraints
+
+- Usernames must be unique.
+- Treatment names must be unique.
+- Appointment numbers must be unique.
+- A dentist cannot have multiple appointments at the same date and time.
+- Each appointment can only have one bill.
+
+Foreign Key Constraints
+
+Appointments are connected to:
+
+- Patients
+- Dentists
+- Treatments
+
+Bills are connected to:
+
+- Appointments
+
+These relationships help prevent invalid or inconsistent data.
+
 
 ## Database Setup
 
-- Start WAMP Server.
-- Start the MySQL service.
-- Open phpMyAdmin.
-- Import the following file:
+### Follow these steps to set up the database.
+
+- Step 1: Start WAMP Server - Start WAMP Server and ensure that the MySQL service is running.
+
+- Step 2: Open phpMyAdmin - Open phpMyAdmin from the WAMP Server dashboard.
+
+- Step 3: Import the Database Schema - Import the schema.sql file
+
+- Step 4: Verify the Database - After importing the schema, verify that the following database has been created: sunrise_dental_clinic
+
+- Step 5: Verify the Tables - Confirm that the following tables are available:
+
 ```text
-database/schema.sql
+users
+patients
+dentists
+treatments
+appointments
+bills
 ```
-- Confirm that the following database has been created:
-```text
-sunrise_dental_clinic
-```
-- Configure the database connection details in:
+
+
+## Database Connection
+
+The Java backend connects to the MySQL database using JDBC.
+
+The database connection configuration is located in:
+
 ```text
 src/com/sunrisedental/util/DatabaseConnection.java
 ```
-- Running the Application
+
+Ensure that the database connection details match your local MySQL configuration before running the application.
 
 
-## Backend
+## Required Technologies
 
-- Run the following Java class:
+The database setup requires:
+
+- MySQL
+- WAMP Server or another MySQL server environment
+- phpMyAdmin
+- MySQL Connector/J
+- Java JDBC
+- Data Flow
+
+The main database flow of the system is:
+
 ```text
-com.sunrisedental.server.DentalClinicServer
-```
-- The backend server runs at:
-```text
-http://localhost:8080
-```
-
-## Frontend
-
-- Open the frontend pages through your local web environment.
-- The main application pages are located in:
-```text
-web/pages/
-```
-
-## Testing
-
-- The system was tested to verify the functionality of:
-```text
-Authentication
-Patient management
-Appointment management
+Patient
+   ↓
+Appointment
+   ↓
+Treatment and Dentist Assignment
+   ↓
 Billing
+   ↓
 Reports
-Database integration
-REST API communication
-Input validation
-Error handling
 ```
-- Final system testing was completed successfully.
 
-## Version Control
+The reports are generated using appointment, treatment, and billing information stored in the MySQL database.
 
-- Git and GitHub were used throughout the development process to manage source code versions and project changes.
+## Notes
 
-- The project development followed a commit-based workflow, with changes being tested before being committed and pushed to the GitHub repository.
+- The database is used as the central data storage for the system.
+- JDBC is used to connect the Java backend with MySQL.
+- Repository classes are responsible for performing database operations.
+- Foreign key constraints are used to maintain relationships between tables.
+- The database supports patient management, appointment scheduling, billing, and report generation.
 
-### Author
+## Project
 
-Anjali Aravinthan
+This database is part of the:
 
-BSc (Hons) Software Engineering
-
-Cardiff Metropolitan University
-
-### Academic Project
-
-This project was developed as part of an academic software engineering assignment.
 ```text
-© 2026 Sunrise Dental Clinic Patient Management System
+Sunrise Dental Clinic Patient Management System
 ```

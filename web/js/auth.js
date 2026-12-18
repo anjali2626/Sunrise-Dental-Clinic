@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
             try {
 
                 const response = await fetch(
-                    "http://localhost:8080/api/login",
+                    window.SUNRISE_API_BASE_URL + "/login",
                     {
                         method: "POST",
 

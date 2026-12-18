@@ -11,7 +11,7 @@ async function loadDashboard() {
 
         const response =
             await fetch(
-                "http://localhost:8080/api/dashboard"
+                window.SUNRISE_API_BASE_URL + "/dashboard"
             );
 
         if (!response.ok) {

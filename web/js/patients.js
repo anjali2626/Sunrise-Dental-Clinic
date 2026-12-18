@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    const API_URL = "http://localhost:8080/api/patients";
+    const API_URL = window.SUNRISE_API_BASE_URL + "/patients";
 
     const form = document.getElementById("addPatientForm");
     const addPatientSection =

@@ -1,0 +1,11 @@
+.git
+.gitignore
+.settings
+.metadata
+bin
+target
+*.log
+*.tmp
+.env
+.env.*
+Sunrise_Dental_TestCases.xlsx

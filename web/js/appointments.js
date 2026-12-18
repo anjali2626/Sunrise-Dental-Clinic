@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    const API_BASE_URL = "http://localhost:8080/api";
+    const API_BASE_URL = window.SUNRISE_API_BASE_URL;
 
     const form =
         document.getElementById("appointmentForm");

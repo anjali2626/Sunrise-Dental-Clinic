@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     const API_BASE_URL =
-        "http://localhost:8080/api/reports";
+        window.SUNRISE_API_BASE_URL + "/reports";
 
 
     const reportDate =
